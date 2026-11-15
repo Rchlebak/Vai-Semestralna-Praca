@@ -296,7 +296,8 @@ main {
   margin-top: 8px;
 }
 
-.formular input {
+.formular input,
+.formular select {
   padding: 11px 12px;
   border: 0;
   border-radius: 10px;
