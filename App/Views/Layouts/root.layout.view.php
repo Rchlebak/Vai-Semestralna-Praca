@@ -1,8 +1,8 @@
 <?php
 
-/** @var string $contentHTML */
-/** @var \Framework\Auth\AppUser $user */
-/** @var \Framework\Support\LinkGenerator $link */
+/** @var string $contentHTML (z frameworku) – vykreslený obsah aktuálneho pohľadu */
+/** @var \Framework\Auth\AppUser $user (z frameworku) – prihlásený používateľ, tu sa nepoužíva */
+/** @var \Framework\Support\LinkGenerator $link (z frameworku) – $link->url() odkazy, $link->asset() súbory */
 ?>
 <!DOCTYPE html>
 <html lang="sk">
@@ -11,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= App\Configuration::APP_NAME ?></title>
     <link rel="stylesheet" href="<?= $link->asset('css/style.css') ?>">
+    <script src="<?= $link->asset('js/zvierata.js') ?>" defer></script>
 </head>
 <body>
 
@@ -23,7 +24,7 @@
         <nav class="menu" aria-label="Hlavné menu">
             <a href="<?= $link->url('home.adopcie') ?>" class="tlacidlo">♡ Adoptuj</a>
             <a href="<?= $link->url('animal.index') ?>" class="tlacidlo tlacidlo-svetle">🐾 Zvieratá</a>
-            <a href="<?= $link->url('treatment.index') ?>" class="tlacidlo tlacidlo-svetle">✚ Ošetrenia</a>
+            <a href="<?= $link->url('reservation.index') ?>" class="tlacidlo tlacidlo-svetle">📅 Rezervácie</a>
             <a href="#" class="tlacidlo tlacidlo-svetle">✋ Dobrovoľník</a>
         </nav>
     </div>

@@ -2,54 +2,59 @@
 
 namespace App\Models;
 
-use Framework\Core\Model;
+use Framework\Core\Model; // (z frameworku) rodičovská trieda modelov – ORM
 
 /**
- * Class Animal
- * Represents an animal in the shelter.
+ * Trieda Animal
+ * Model zvieraťa v útulku.
  *
- * The model is mapped to the `animals` table. Its properties have the same names as the table columns.
+ * Je namapovaný na tabuľku `animals` (konvencia frameworku: množné číslo názvu triedy). Vlastnosti majú rovnaké
+ * mená ako stĺpce tabuľky. Metódy na prácu s databázou (getAll, getOne, save, delete ...) dedí z triedy Model
+ * (z frameworku). Gettery a settery nižšie sú naše vlastné.
  *
  * @package App\Models
  */
 class Animal extends Model
 {
     /**
-     * Properties that can be set from a request by setFromRequest(). The primary key is never set from a request.
+     * Vlastnosti, ktoré smie nastaviť setFromRequest() (z frameworku) z formulára.
+     * Primárny kľúč id sa z formulára nenastavuje nikdy.
+     *
+     * Názov $fillable a jeho povinnosť určuje framework (MODEL_REQUIRE_FILLABLE).
      *
      * @var string[]|null
      */
     protected static ?array $fillable = ['name', 'species', 'age', 'location'];
 
     /**
-     * Primary key of the animal, null until the animal is saved to the database.
+     * Primárny kľúč zvieraťa. Je null, kým sa zviera neuloží do databázy.
      */
     protected ?int $id = null;
 
     /**
-     * Name of the animal.
+     * Meno zvieraťa.
      */
     protected string $name = '';
 
     /**
-     * Species of the animal (e.g. pes, mačka).
+     * Druh zvieraťa (napr. pes, mačka).
      */
     protected string $species = '';
 
     /**
-     * Age of the animal in years.
+     * Vek zvieraťa v rokoch.
      */
     protected int $age = 0;
 
     /**
-     * Location (city) where the animal is.
+     * Lokalita (mesto), kde sa zviera nachádza.
      */
     protected string $location = '';
 
     /**
-     * Returns the primary key of the animal.
+     * Vráti primárny kľúč (id) zvieraťa.
      *
-     * @return int|null The animal ID, or null if the animal has not been saved yet.
+     * @return int|null Id zvieraťa, alebo null, ak ešte nie je uložené v databáze.
      */
     public function getId(): ?int
     {
@@ -57,9 +62,9 @@ class Animal extends Model
     }
 
     /**
-     * Returns the name of the animal.
+     * Vráti meno zvieraťa.
      *
-     * @return string The animal name.
+     * @return string Meno zvieraťa.
      */
     public function getName(): string
     {
@@ -67,9 +72,9 @@ class Animal extends Model
     }
 
     /**
-     * Sets the name of the animal.
+     * Nastaví meno zvieraťa.
      *
-     * @param string $name The new animal name.
+     * @param string $name Nové meno zvieraťa.
      * @return void
      */
     public function setName(string $name): void
@@ -78,9 +83,9 @@ class Animal extends Model
     }
 
     /**
-     * Returns the species of the animal.
+     * Vráti druh zvieraťa.
      *
-     * @return string The animal species.
+     * @return string Druh zvieraťa.
      */
     public function getSpecies(): string
     {
@@ -88,9 +93,9 @@ class Animal extends Model
     }
 
     /**
-     * Sets the species of the animal.
+     * Nastaví druh zvieraťa.
      *
-     * @param string $species The new animal species.
+     * @param string $species Nový druh zvieraťa.
      * @return void
      */
     public function setSpecies(string $species): void
@@ -99,9 +104,9 @@ class Animal extends Model
     }
 
     /**
-     * Returns the age of the animal in years.
+     * Vráti vek zvieraťa v rokoch.
      *
-     * @return int The animal age.
+     * @return int Vek zvieraťa.
      */
     public function getAge(): int
     {
@@ -109,9 +114,9 @@ class Animal extends Model
     }
 
     /**
-     * Sets the age of the animal in years.
+     * Nastaví vek zvieraťa v rokoch.
      *
-     * @param int $age The new animal age.
+     * @param int $age Nový vek zvieraťa.
      * @return void
      */
     public function setAge(int $age): void
@@ -120,9 +125,9 @@ class Animal extends Model
     }
 
     /**
-     * Returns the location of the animal.
+     * Vráti lokalitu (mesto) zvieraťa.
      *
-     * @return string The animal location.
+     * @return string Lokalita zvieraťa.
      */
     public function getLocation(): string
     {
@@ -130,9 +135,9 @@ class Animal extends Model
     }
 
     /**
-     * Sets the location of the animal.
+     * Nastaví lokalitu (mesto) zvieraťa.
      *
-     * @param string $location The new animal location.
+     * @param string $location Nová lokalita zvieraťa.
      * @return void
      */
     public function setLocation(string $location): void

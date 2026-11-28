@@ -1,7 +1,8 @@
 <?php
 
 /** @var \App\Models\Animal $animal */
-/** @var Framework\Support\LinkGenerator $link */
+/** @var Framework\Support\LinkGenerator $link (z frameworku) – generátor odkazov $link->url(...) */
+/* e() (z frameworku) – bezpečný výpis textu, chráni proti XSS */
 ?>
 
 <form method="post" action="<?= $link->url('animal.save') ?>" class="formular">

@@ -2,28 +2,30 @@
 
 namespace App\Controllers;
 
-use Framework\Core\BaseController;
-use Framework\Http\Request;
-use Framework\Http\Responses\Response;
+use Framework\Core\BaseController; // (z frameworku) rodičovská trieda všetkých kontrolérov
+use Framework\Http\Request;         // (z frameworku) HTTP požiadavka
+use Framework\Http\Responses\Response; // (z frameworku) HTTP odpoveď
 
 /**
- * Class HomeController
- * Handles actions related to the shelter application pages.
+ * Trieda HomeController
+ * Kontrolér pre statické stránky útulku – úvodnú stránku a stránku Adopcie.
  *
- * This controller includes actions that are accessible to all users, including a landing page and an adoption
- * page.
+ * Dedí od BaseController (z frameworku). Nepracuje s databázou, iba zobrazuje pripravené pohľady
+ * z priečinka App/Views/Home.
  *
  * @package App\Controllers
  */
 class HomeController extends BaseController
 {
     /**
-     * Authorizes controller actions based on the specified action name.
+     * Rozhoduje, či sa smie vykonať požadovaná akcia. Framework ju volá pred každou akciou.
+     * (prepisuje metódu authorize() z frameworku – BaseController)
      *
-     * In this implementation, all actions are authorized unconditionally.
+     * Tu vždy vracia true – všetky akcie sú povolené všetkým (prihlasovanie sa nepoužíva).
      *
-     * @param string $action The action name to authorize.
-     * @return bool Returns true, allowing all actions.
+     * @param Request $request Aktuálna HTTP požiadavka (z frameworku).
+     * @param string $action Názov akcie, ktorá sa má vykonať (napr. 'index').
+     * @return bool True = akcia je povolená.
      */
     public function authorize(Request $request, string $action): bool
     {
@@ -31,22 +33,29 @@ class HomeController extends BaseController
     }
 
     /**
-     * Displays the landing page of the shelter.
+     * Zobrazí úvodnú stránku útulku.
+     * (povinná metóda – framework ju vyžaduje v každom kontroléri, je to predvolená akcia)
      *
-     * @return Response The response object containing the rendered HTML for the landing page.
+     * Požiadavka: GET / alebo ?c=home. Nič nenačítava z databázy, len vykreslí pohľad Home/index.view.php.
+     *
+     * @param Request $request Aktuálna HTTP požiadavka (z frameworku).
+     * @return Response Odpoveď s vykreslenou úvodnou stránkou (ViewResponse, z frameworku).
      */
     public function index(Request $request): Response
     {
-        return $this->html();
+        return $this->html(); // html() (z frameworku) – vykreslí pohľad Home/index
     }
 
     /**
-     * Displays the adoption page.
+     * Zobrazí stránku Adopcie.
      *
-     * @return Response The response object containing the rendered HTML for the adoption page.
+     * Požiadavka: GET ?c=home&a=adopcie. Vykreslí pohľad Home/adopcie.view.php.
+     *
+     * @param Request $request Aktuálna HTTP požiadavka (z frameworku).
+     * @return Response Odpoveď s vykreslenou stránkou Adopcie (ViewResponse, z frameworku).
      */
     public function adopcie(Request $request): Response
     {
-        return $this->html();
+        return $this->html(); // html() (z frameworku) – vykreslí pohľad Home/adopcie
     }
 }
